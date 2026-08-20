@@ -25,3 +25,12 @@ jobs:
         projectBaseDir: pages/ # Optional, defaults to the root of your repository
         args: >
           -Dsonar.projectKey=portfolio-static-website
+        # Check the Quality Gate status.
+    - name: SonarQube Quality Gate check
+      id: sonarqube-quality-gate-check
+      uses: sonarsource/sonarqube-quality-gate-action@1.2.1
+      with:
+        pollingTimeoutSec: 600
+      env:
+        SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
