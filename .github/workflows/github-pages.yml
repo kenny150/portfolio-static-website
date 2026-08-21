@@ -19,6 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,6 +29,7 @@ jobs:
       # pages/ é HTML estático pronto — não há etapa de build. Publicamos o
       # diretório direto; o CNAME vive em pages/CNAME e vai junto no artefato.
       - name: Upload Pages artifact
+        id: upload-pages-artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./pages
