@@ -8,6 +8,7 @@ on:
       types: [opened, synchronize, reopened]
 
 name: CI Workflow
+run-name: Continuous Integration Workflow
 jobs:
   sonarqube:
     runs-on: ubuntu-latest
