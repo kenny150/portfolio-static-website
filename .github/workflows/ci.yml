@@ -26,6 +26,7 @@ jobs:
         projectBaseDir: pages/ # Optional, defaults to the root of your repository
         args: >
           -Dsonar.projectKey=kenny150_portfolio-static-website
+          -Dsonar.organization=kenny150
           -Dsonar.exclusions=assets/img/**,assets/vendor/**
 
         # Check the Quality Gate status.
