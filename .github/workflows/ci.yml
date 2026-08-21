@@ -34,7 +34,6 @@ jobs:
       uses: sonarsource/sonarqube-quality-gate-action@v1.2.1
       with:
         pollingTimeoutSec: 600
-        # O scan usa projectBaseDir: pages/, então o relatório sai em pages/.scannerwork
         scanMetadataReportFile: pages/.scannerwork/report-task.txt
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
